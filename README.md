@@ -1,170 +1,164 @@
-# sh2perf – Stronghold 2 flüssiger spielen
+# sh2perf – a smoother Stronghold 2
 
-Inoffizielle Verbesserungen für **Stronghold 2 (Steam Edition, Version 1.5.0.0)**:
-deutlich mehr Bilder pro Sekunde bei großen Armeen, ein behobener Absturz und zwei Komfort-Änderungen.
+Unofficial improvements for **Stronghold 2 (Steam Edition, version 1.5.0.0)**:
+far more frames per second with large armies, one crash fix and two quality-of-life changes.
 
-> **Kurz gesagt:** Dateien in den Spielordner kopieren, `Stronghold2_schnell.bat` doppelklicken, spielen.
-> Die Spieldateien werden dabei nicht verändert. Startest du das Spiel wie gewohnt über Steam, ist alles wie vorher.
+**Deutsche Fassung:** [README.de.md](README.de.md)
+
+> **In short:** copy the files into the game folder, double-click `Stronghold2_fast.bat`, play.
+> The game files are not modified. Start the game through Steam as usual and everything is as it was.
 
 ---
 
-## Was bringt es?
+## What do you get?
 
-Stronghold 2 rechnet fast alles auf einem einzigen Prozessorkern. Stehen ein paar tausend Figuren im Bild, bricht die Bildrate ein – egal, wie stark der PC ist. sh2perf verteilt die teuersten Rechenschritte auf mehrere Kerne und beseitigt einige unnötig langsame Stellen.
+Stronghold 2 does almost all of its work on a single CPU core. With a few thousand characters on screen the frame rate collapses, no matter how powerful the PC is. sh2perf spreads the most expensive steps over several cores and removes a few needlessly slow spots.
 
-Gemessen in einer Testszene (stehende Armee, rund 3.850 Figuren im Bild, Echtzeitschatten an):
+Measured in a test scene (an army standing still, about 3,850 characters on screen, real-time shadows on):
 
-| Stand | Bilder pro Sekunde | Zeit pro Bild |
+| Setup | Frames per second | Time per frame |
 |---|---|---|
-| Originalspiel | etwa 6 | etwa 160 ms |
-| mit sh2perf, nur Leistung | etwa 20 | etwa 51 ms |
-| mit sh2perf, alles | etwa 21 | etwa 47 ms |
+| Original game | about 6 | about 160 ms |
+| With sh2perf, performance only | about 20 | about 51 ms |
+| With sh2perf, everything | about 21 | about 47 ms |
 
-Testsystem: Ryzen 9 7900X, RTX 4090, 3840×2160, Windows 11, mit [DXVK](https://github.com/doitsujin/dxvk) 3.2.
+Test system: Ryzen 9 7900X, RTX 4090, 3840×2160, Windows 11, with [DXVK](https://github.com/doitsujin/dxvk) 3.2.
 
-Wichtig dabei:
+Two things to know:
 
-- **Das Bild bleibt dasselbe.** Es werden keine Details reduziert und keine Animationen ausgelassen. Eingebaute Prüfmodi haben die Ergebnisse Bit für Bit mit dem Originalweg verglichen (über 700.000 Figuren-Posen, keine Abweichung).
-- Wie viel es bei dir bringt, hängt von Prozessor und Spielsituation ab. In kleinen Partien, die ohnehin flüssig laufen, merkst du keinen Unterschied.
+- **The picture stays the same.** No detail is reduced and no animation is skipped. Built-in check modes compared the results bit for bit with the original code path (more than 700,000 character poses, no mismatch).
+- How much you gain depends on your CPU and on what is happening in the game. In small matches that already run smoothly you will not notice a difference.
 
-## Was ist enthalten?
+## What is included?
 
-| Verbesserung | Was sie tut | Ändert das Spielgeschehen? |
+| Improvement | What it does | Changes gameplay? |
 |---|---|---|
-| Figuren auf mehreren Kernen | Animation und Verformung der Figuren laufen auf bis zu 8 Prozessorkernen statt auf einem | nein |
-| Schnellere Sortierung | Sichtbare Figuren werden einmal pro Bild sortiert statt bei jeder Figur neu | nein |
-| Schnelleres Zeichnen | Waffen, Schilde und Gebäudeteile werden mit weniger Verwaltungsaufwand gezeichnet | nein |
-| Absturzschutz am Kartenrand | Das Platzieren eines Turms am oberen Kartenrand ließ das Spiel abstürzen. Das wird abgefangen | nein |
-| Schnellere Zielsuche | Fernkämpfer durchsuchen keine Kartenfelder mehr, in denen gar kein Feind steht | ja, siehe [Mehrspieler](#mehrspieler) |
-| Selbst zielende Feuerballisten | Eigene Feuerballisten aus dem Belagerungslager greifen von selbst an, sobald ein Feind in Reichweite ist – so wie Turmballisten | ja |
+| Characters on several cores | Animation and skinning of characters run on up to 8 CPU cores instead of one | no |
+| Faster sorting | Visible characters are sorted once per frame instead of once per character | no |
+| Faster drawing | Weapons, shields and building parts are drawn with less overhead | no |
+| Crash guard at the map edge | Placing a tower at the top edge of the map crashed the game. This is now caught | no |
+| Faster target search | Ranged units no longer search map cells that contain no enemy at all | yes, see [Multiplayer](#multiplayer) |
+| Self-targeting fire ballistae | Your own fire ballistae from the siege camp attack on their own as soon as an enemy is in range, just like tower ballistae | yes |
 
-Zusätzlich gibt es ein kleines Werkzeug für [dauerhafte Änderungen](#dauerhafte-änderungen-optional): Truppen- und Hüttenlimit entfernen, rahmenloser Fenstermodus.
+There is also a small tool for [permanent changes](#permanent-changes-optional): removing the troop and hovel limits, and a borderless window mode.
 
-## Voraussetzungen
+## Requirements
 
-- Stronghold 2 **Steam Edition 1.5.0.0** (bei einer anderen Version schaltet sich sh2perf von selbst nicht ein)
-- Windows 10 oder 11 (entwickelt und getestet unter Windows 11)
-- [Python 3](https://www.python.org/downloads/) – bei der Installation **„Add python.exe to PATH"** ankreuzen. Weitere Pakete sind nicht nötig.
-- Ein Prozessor mit mehreren Kernen. Je mehr Kerne, desto größer der Gewinn (genutzt werden bis zu 8 zusätzliche Threads).
+- Stronghold 2 **Steam Edition 1.5.0.0** (with any other version sh2perf does not switch itself on)
+- Windows 10 or 11 (developed and tested on Windows 11)
+- [Python 3](https://www.python.org/downloads/) – tick **"Add python.exe to PATH"** during installation. No additional packages are needed.
+- A CPU with several cores. The more cores, the bigger the gain (up to 8 extra threads are used).
 
 ## Installation
 
-1. Auf dieser Seite oben **Code → Download ZIP** wählen und die ZIP-Datei entpacken.
-2. Den Spielordner öffnen: in Steam Rechtsklick auf *Stronghold 2* → *Verwalten* → *Lokale Dateien durchsuchen*.
-3. Den **Inhalt** des entpackten Ordners in den Spielordner kopieren.
-   Danach liegt `Stronghold2_schnell.bat` direkt neben `Stronghold2.exe`, und es gibt dort einen Ordner `sh2_tools`.
+1. At the top of this page choose **Code → Download ZIP** and unpack the ZIP file.
+2. Open the game folder: in Steam, right-click *Stronghold 2* → *Manage* → *Browse local files*.
+3. Copy the **contents** of the unpacked folder into the game folder.
+   `Stronghold2_fast.bat` now sits right next to `Stronghold2.exe`, and there is a folder `sh2_tools`.
 
-Das war es. Es wird nichts installiert und nichts am Spiel überschrieben.
+That is all. Nothing is installed and nothing in the game is overwritten.
 
-## Spielen
+## Playing
 
-Per Doppelklick auf einen der beiden Starter:
+Double-click one of the two starters:
 
-| Starter | Schaltet ein | Gedacht für |
+| Starter | Switches on | Meant for |
 |---|---|---|
-| `Stronghold2_schnell.bat` | alles aus der Tabelle oben | Einzelspieler, und Mehrspieler, wenn **alle** so starten |
-| `Stronghold2_schnell_nur_Leistung.bat` | nur, was das Spielgeschehen nicht ändert | Mehrspieler mit Leuten ohne sh2perf |
+| `Stronghold2_fast.bat` | everything in the table above | single player, and multiplayer if **everyone** starts this way |
+| `Stronghold2_fast_performance_only.bat` | only what does not change gameplay | multiplayer with people who do not use sh2perf |
 
-Es öffnet sich kurz ein schwarzes Fenster, das anzeigt, was eingeschaltet wurde. Danach startet das Spiel wie gewohnt. Wirksam werden die Verbesserungen mit dem ersten Bild einer Partie.
+A black window appears briefly and shows what was switched on. Then the game starts as usual. The improvements take effect with the first frame of a match.
 
-### Mehrspieler
+The messages in that window are in German. The last line starts with `Eingeschaltet` ("switched on") and lists the active groups.
 
-Stronghold 2 berechnet eine Partie auf jedem PC selbst und gleicht nur die Eingaben ab. Rechnen zwei PCs unterschiedlich, läuft die Partie auseinander.
+### Multiplayer
 
-- Alles, was nur das **Zeichnen** betrifft (Leistung, Absturzschutz), ist davon nicht betroffen.
-- Die **Zielsuche** und die **Feuerballisten** greifen in die Spielberechnung ein. Benutze den Starter mit allem im Mehrspieler nur, wenn alle Mitspieler ihn ebenfalls benutzen. Sonst nimm `Stronghold2_schnell_nur_Leistung.bat`.
+Stronghold 2 computes a match on every PC separately and only exchanges the players' inputs. If two PCs compute differently, the match drifts apart (a desync).
 
-### Läuft es wirklich?
+- Everything that only affects **drawing** (performance, crash guard) is not affected by this.
+- The **target search** and the **fire ballistae** change the game's calculations. In multiplayer, use the starter with everything only if all players use it too. Otherwise use `Stronghold2_fast_performance_only.bat`.
 
-Während einer Partie im Spielordner eine Eingabeaufforderung öffnen und eingeben:
+### Is it really running?
+
+During a match, open a command prompt in the game folder and type:
 
 ```
 python sh2_tools\sh2_perf.py status
 ```
 
-In der ersten Zeile steht hinter „aktiv", was gerade eingeschaltet ist. Die übrigen Zeilen sind Zähler, zum Beispiel wie viele Figuren im letzten Bild auf mehreren Kernen berechnet wurden.
+The first line shows after `aktiv:` ("active") what is currently switched on. The names are `sort`, `deform`, `pose`, `iblock` and `fx` (performance), `edge` (crash guard), `scan` (target search) and `ballista` (fire ballistae). The remaining lines are counters, for example how many characters were computed on several cores in the last frame.
 
-### Wieder loswerden
+### Getting rid of it
 
-- **Einmal ohne spielen:** Spiel normal über Steam starten.
-- **Ganz entfernen:** die beiden `.bat`-Dateien und den Ordner `sh2_tools` löschen.
+- **Play once without it:** start the game through Steam as usual.
+- **Remove it completely:** delete the two `.bat` files and the folder `sh2_tools`.
 
-## Dauerhafte Änderungen (optional)
+## Permanent changes (optional)
 
-Diese Änderungen sind **nicht** Teil der Starter. Sie verändern Dateien des Spiels auf der Festplatte; vorher wird automatisch eine Sicherungskopie angelegt (`Stronghold2.exe.original`). Das Spiel muss dafür beendet sein.
+These changes are **not** part of the starters. They modify game files on disk; a backup copy is created automatically first (`Stronghold2.exe.original`). The game must be closed.
 
-| Befehl | Wirkung |
+| Command | Effect |
 |---|---|
-| `python sh2_tools\sh2_patch.py status` | zeigt, was gerade geändert ist |
-| `python sh2_tools\sh2_patch.py apply limits` | entfernt das Truppen- und Hüttenlimit im Mehrspieler und im Königsmacher-Modus |
-| `python sh2_tools\sh2_patch.py apply borderless` | rahmenloser Fenstermodus (im Spiel „Fenstermodus" einschalten) |
-| `python sh2_tools\sh2_patch.py apply laa` | das Spiel darf bis zu 4 GB Arbeitsspeicher nutzen |
-| `python sh2_tools\sh2_patch.py restore` | stellt alle Originaldateien wieder her |
+| `python sh2_tools\sh2_patch.py status` | shows what is currently changed |
+| `python sh2_tools\sh2_patch.py apply limits` | removes the troop and hovel limits in multiplayer and Kingmaker mode |
+| `python sh2_tools\sh2_patch.py apply borderless` | borderless window mode (switch on "windowed mode" in the game) |
+| `python sh2_tools\sh2_patch.py apply laa` | lets the game use up to 4 GB of memory |
+| `python sh2_tools\sh2_patch.py restore` | restores all original files |
 
-**Achtung bei `limits`:** Das ist eine Änderung an der Spielberechnung. Im Mehrspieler brauchen alle Mitspieler dieselbe Änderung, sonst läuft die Partie auseinander.
+**Careful with `limits`:** this changes the game's calculations. In multiplayer every player needs the same change, otherwise the match drifts apart.
 
-Die Steam-Funktion „Dateien auf Fehler überprüfen" und Spiel-Updates stellen die Originaldateien wieder her. Danach einfach erneut `apply` ausführen.
+Steam's "Verify integrity of game files" and game updates restore the original files. Simply run `apply` again afterwards.
 
-## Bekannte Einschränkungen
+## Known limitations
 
-- **Früher Stand.** Entwickelt und gemessen auf einem einzigen PC, vor allem in einer Testszene und in einzelnen Partien. Lange Partien, Belagerungen und andere Hardware sind wenig erprobt.
-- **Feuerballisten:** In einem Test griff eine bereits vorhandene Feuerballiste nicht von selbst an, eine danach neu ausgebildete schon. Die Ursache ist noch nicht geklärt.
-- **Schnellere Zielsuche:** Es gibt einen theoretischen Fall, in dem das Ergebnis vom Original abweichen könnte (eine Einheit wechselt mitten in einem Rechenschritt den Besitzer). Im Prüfmodus trat er nie auf. Einzelheiten stehen in der [technischen Beschreibung](sh2_tools/TECHNIK.md).
-- **Echtzeitschatten** verdoppeln im Spiel die Arbeit pro Figur, weil jede Figur für den Schatten ein zweites Mal berechnet wird. sh2perf lässt das so; wer mehr Bilder pro Sekunde will, kann die Option im Spiel abschalten.
-- Nur für die Steam Edition 1.5.0.0. Andere Versionen werden erkannt und bleiben unverändert.
+- **Early days.** Developed and measured on a single PC, mostly in one test scene and a few matches. Long matches, sieges and other hardware have seen little testing.
+- **Fire ballistae:** in one test a fire ballista that already existed did not attack on its own, while one trained afterwards did. The cause is not yet known.
+- **Faster target search:** there is a theoretical case in which the result could differ from the original (a unit changes owner in the middle of a simulation step). It never occurred in the check mode. Details are in the [technical description](sh2_tools/TECHNIK.md).
+- **Real-time shadows** double the work per character in the game, because every character is computed a second time for its shadow. sh2perf leaves that as it is; if you want more frames per second you can switch the option off in the game.
+- Only for the Steam Edition 1.5.0.0. Other versions are detected and left unchanged.
 
-## Häufige Fragen
+## Frequently asked questions
 
-**Mein Virenscanner schlägt an.**
-sh2perf lädt eine eigene Programmbibliothek in das laufende Spiel. Diese Technik benutzen auch Schadprogramme, deshalb reagieren manche Virenscanner darauf. Der gesamte Quelltext liegt in diesem Projekt offen, und du kannst die Bibliothek [selbst bauen und vergleichen](sh2_tools/TECHNIK.md#nachbauen-und-nachprüfen).
+**My antivirus complains.**
+sh2perf loads its own library into the running game. Malware uses the same technique, which is why some antivirus programs react to it. The complete source code is in this project, and you can [build the library yourself and compare](sh2_tools/TECHNIK.md#nachbauen-und-nachprüfen).
 
-**„python" wird nicht gefunden.**
-Python ist nicht installiert oder wurde ohne „Add python.exe to PATH" installiert. Python neu installieren und das Häkchen setzen.
+**"python" is not found.**
+Python is not installed, or it was installed without "Add python.exe to PATH". Install Python again and tick that box.
 
-**Werden meine Spielstände verändert?**
-Nein. Spielstände, Karten und Einstellungen bleiben unberührt.
+**Are my saved games changed?**
+No. Saved games, maps and settings are not touched.
 
-**Im Ordner `sh2_tools\perf` tauchen Dateien `granny_w0.dll` … auf.**
-Das sind Arbeitskopien einer Bibliothek des Spiels, die sh2perf beim ersten Start anlegt (eine pro Rechen-Thread). Sie dürfen gelöscht werden und entstehen dann neu.
+**Files named `granny_w0.dll` … appear in `sh2_tools\perf`.**
+These are working copies of one of the game's libraries, which sh2perf creates on first start (one per worker thread). You may delete them; they are created again.
 
-## Für Neugierige und Entwickler
+**Why is so much of it in German?**
+The author is German. The tool messages, the code comments and the technical description are in German; this page covers everything you need to use sh2perf.
 
-Wie das Ganze funktioniert, welche Stellen des Spiels geändert werden und wie die Ergebnisse überprüft wurden, steht in der **[technischen Beschreibung](sh2_tools/TECHNIK.md)**.
+## For the curious and for developers
 
-| Datei | Zweck |
+How it all works, which places in the game are changed and how the results were verified is explained in the **[technical description](sh2_tools/TECHNIK.md)** (in German).
+
+| File | Purpose |
 |---|---|
-| `Stronghold2_schnell.bat` | Starter: alles |
-| `Stronghold2_schnell_nur_Leistung.bat` | Starter: ohne Eingriffe in das Spielgeschehen |
-| `sh2_tools\sh2_perf.py` | lädt und steuert sh2perf im laufenden Spiel |
-| `sh2_tools\sh2_patch.py` | dauerhafte Änderungen (Limits, rahmenloses Fenster) |
-| `sh2_tools\sh2_profile.py` | Messwerkzeug: Wo verbringt das Spiel seine Rechenzeit? |
-| `sh2_tools\sh2_bench.py` | automatischer Testlauf (auf die Testkarte und Auflösung des Autors zugeschnitten) |
-| `sh2_tools\sh2_funcs.txt` | Liste der Funktionsanfänge der Spiel-EXE, für das Messwerkzeug |
-| `sh2_tools\perf\sh2perf.c` | Quelltext der Bibliothek |
-| `sh2_tools\perf\sh2perf_v16.dll` | fertig gebaute Bibliothek |
-| `sh2_tools\perf\build.bat` | Bibliothek selbst bauen |
-| `sh2_tools\perf\dll_vergleich.py` | prüft, ob ein eigener Bau der beiliegenden Bibliothek entspricht |
-| `sh2_tools\TECHNIK.md` | technische Beschreibung |
+| `Stronghold2_fast.bat` | starter: everything |
+| `Stronghold2_fast_performance_only.bat` | starter: without changes to gameplay |
+| `sh2_tools\sh2_perf.py` | loads and controls sh2perf in the running game |
+| `sh2_tools\sh2_patch.py` | permanent changes (limits, borderless window) |
+| `sh2_tools\sh2_profile.py` | profiler: where does the game spend its CPU time? |
+| `sh2_tools\sh2_bench.py` | automated test run (tailored to the author's test map and screen resolution) |
+| `sh2_tools\sh2_funcs.txt` | list of function start addresses of the game's EXE, used by the profiler |
+| `sh2_tools\perf\sh2perf.c` | source code of the library |
+| `sh2_tools\perf\sh2perf_v16.dll` | the library, ready built |
+| `sh2_tools\perf\build.bat` | build the library yourself |
+| `sh2_tools\perf\dll_vergleich.py` | checks whether your own build matches the shipped library |
+| `sh2_tools\TECHNIK.md` | technical description (German) |
 
-## Lizenz und Rechtliches
+## License and legal
 
-Der Quelltext und die Texte dieses Projekts stehen unter der **[MIT-Lizenz](LICENSE)**: Du darfst sie frei benutzen, verändern und weitergeben, solange der Lizenztext erhalten bleibt. Die Lizenz gilt nur für die Dateien dieses Projekts, nicht für das Spiel.
+The source code and the texts of this project are released under the **[MIT License](LICENSE)**: you may use, change and share them freely as long as the license text is kept. The license covers only the files of this project, not the game.
 
-Dies ist ein inoffizielles Fan-Projekt. Es steht in keiner Verbindung zu Firefly Studios oder Valve. *Stronghold 2* ist eine Marke der jeweiligen Rechteinhaber.
+This is an unofficial fan project. It is not affiliated with Firefly Studios or Valve. *Stronghold 2* is a trademark of its respective owners.
 
-Das Projekt enthält **keine Dateien des Spiels**. Du brauchst eine eigene, gekaufte Kopie von Stronghold 2.
+The project contains **no game files**. You need your own purchased copy of Stronghold 2.
 
-Benutzung auf eigene Gefahr, ohne jede Gewährleistung.
-
----
-
-## English summary
-
-Unofficial improvements for **Stronghold 2 (Steam Edition 1.5.0.0)**. A small library is loaded into the running game and redirects a few hot spots in memory; no game files are modified.
-
-- Multi-core character animation and skinning, a faster sort of visible actors and cheaper shader-matrix updates: about 6 → 20 frames per second in a test scene with roughly 3,850 characters on screen, with bit-identical output.
-- Fix for a crash when placing a tower at the top edge of the map.
-- Optional gameplay changes: faster archer target search, siege-camp fire ballistae that attack on their own.
-- Optional on-disk patches: remove the multiplayer troop and hovel limits, borderless window.
-
-Copy the files into the game folder and run `Stronghold2_schnell.bat` (requires Python 3). In multiplayer, use `Stronghold2_schnell_nur_Leistung.bat` unless every player uses the same starter. Documentation and code comments are in German; see [`sh2_tools/TECHNIK.md`](sh2_tools/TECHNIK.md) for the technical details. Licensed under the [MIT License](LICENSE); the project contains no game files.
+Use at your own risk, without any warranty.

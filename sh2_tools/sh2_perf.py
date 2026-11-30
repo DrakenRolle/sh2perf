@@ -7,9 +7,9 @@ Neustart des Spiels ist alles wieder im Originalzustand.
 
 Aufruf:
     python sh2_tools\sh2_perf.py start               Spiel starten, DLL laden, alles einschalten
-                                                     (auch per Doppelklick: Stronghold2_schnell.bat)
-    python sh2_tools\sh2_perf.py start leistung      wie oben, aber ohne Eingriffe in die Spiellogik
-                                                     (Stronghold2_schnell_nur_Leistung.bat)
+                                                     (auch per Doppelklick: Stronghold2_fast.bat)
+    python sh2_tools\sh2_perf.py start performance   wie oben, aber ohne Eingriffe in die Spiellogik
+                                                     (Stronghold2_fast_performance_only.bat)
     python sh2_tools\sh2_perf.py start sort deform   nur die genannten Gruppen einschalten
 Die uebrigen Befehle brauchen ein laufendes Spiel:
     python sh2_tools\sh2_perf.py inject              DLL in das laufende Spiel laden
@@ -68,7 +68,7 @@ GROUPS = {"sort": 0x001, "deform": 0x002, "pose": 0x004, "iblock": 0x008, "fx": 
 # Was "start" ohne weitere Angabe einschaltet: alles, was sich bewaehrt hat.
 # scan und ballista greifen in die Spiellogik ein (Mehrspieler: nur, wenn alle Mitspieler sie nutzen).
 DEFAULT_GROUPS = ("sort", "deform", "pose", "iblock", "fx", "edge", "scan", "ballista")
-# Dasselbe ohne Eingriffe in die Spiellogik (Aufruf: start leistung)
+# Dasselbe ohne Eingriffe in die Spiellogik (Aufruf: start performance; "leistung" geht auch)
 SAFE_GROUPS = ("sort", "deform", "pose", "iblock", "fx", "edge")
 
 k32 = C.WinDLL("kernel32", use_last_error=True)
@@ -439,7 +439,7 @@ def main():
         ab(float(args[1]) if len(args) > 1 else 12.0)
         return
     if cmd == "start":
-        start(SAFE_GROUPS if args[1:] == ["leistung"] else args[1:])
+        start(SAFE_GROUPS if args[1:] in (["performance"], ["leistung"]) else args[1:])
         return
     pid = P.find_pid()
     if not pid:

@@ -7,9 +7,10 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/README.de.md
 !/LICENSE
-!/Stronghold2_schnell.bat
-!/Stronghold2_schnell_nur_Leistung.bat
+!/Stronghold2_fast.bat
+!/Stronghold2_fast_performance_only.bat
 !/sh2_tools/
 
 # --- im Werkzeugordner: nur Quelltext, Beschreibung und die aktuelle Bibliothek ---

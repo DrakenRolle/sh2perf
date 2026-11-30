@@ -1810,7 +1810,7 @@ static void batch_apply(int on)
  * Schritt sie uebersehen. Beobachtet wurde das nie (Pruefmodus VSCAN: 1,3 Mio.
  * uebersprungene Felder nachgeprueft, keine Abweichung). Trotzdem gilt die
  * Gruppe als Eingriff in die Spiellogik: im Mehrspieler nur verwenden, wenn
- * alle Mitspieler sie benutzen (sonst Stronghold2_schnell_nur_Leistung.bat). */
+ * alle Mitspieler sie benutzen (sonst Stronghold2_fast_performance_only.bat). */
 #define VA_GRID        0xBA8EECu
 #define VA_SCAN_SITE1  0x5138EFu   /* mov eax,[ebx*4+Raster] */
 #define VA_SCAN_SITE2  0x513AA1u

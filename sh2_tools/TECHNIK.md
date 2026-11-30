@@ -244,6 +244,7 @@ Diese Gruppen sind im Quelltext geblieben, aber nicht voreingestellt:
 ## 9. Werkzeuge
 
 - **`sh2_profile.py`** – Messwerkzeug. Hält die Threads des Spiels etwa 200-mal pro Sekunde für Mikrosekunden an und notiert, wo sie gerade rechnen. Ändert nichts am Spiel. `sh2_funcs.txt` liefert dazu die Anfangsadressen der Funktionen.
+- **Starter** – `Stronghold2_fast.bat` ruft `sh2_perf.py start` auf (alle Gruppen), `Stronghold2_fast_performance_only.bat` ruft `sh2_perf.py start performance` auf (ohne SCAN und FBAUTO).
 - **`sh2_bench.py`** – automatischer Testlauf: startet das Spiel, klickt sich in eine Testkarte, stellt die Kamera auf die Armee, misst mehrere Gruppen-Kombinationen und beendet das Spiel. Die Klickpositionen und die Erkennung der Karte sind auf die Testkarte und die Auflösung des Autors zugeschnitten; als Vorlage brauchbar, aber nicht ohne Anpassung.
 - **Absturz-Aufzeichnung** – Die Bibliothek notiert die letzten vier schweren Ausnahmen (Adresse, Register, Stapel) im Steuerblock, bevor das Spiel daran endet.
 
