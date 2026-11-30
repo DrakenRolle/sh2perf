@@ -1,0 +1,32 @@
+# Dieses Repo liegt direkt im Spielordner von Stronghold 2.
+# Deshalb gilt: ALLES ist ausgeschlossen, ausser dem, was unten ausdruecklich
+# freigegeben wird. So kann keine Datei des Spiels versehentlich hochgeladen werden.
+/*
+
+# --- das Projekt ---
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/Stronghold2_schnell.bat
+!/Stronghold2_schnell_nur_Leistung.bat
+!/sh2_tools/
+
+# --- im Werkzeugordner: nur Quelltext, Beschreibung und die aktuelle Bibliothek ---
+/sh2_tools/*
+!/sh2_tools/TECHNIK.md
+!/sh2_tools/sh2_perf.py
+!/sh2_tools/sh2_patch.py
+!/sh2_tools/sh2_profile.py
+!/sh2_tools/sh2_bench.py
+!/sh2_tools/sh2_funcs.txt
+!/sh2_tools/perf/
+
+# Nicht ins Repo: Messdaten (profile_*), alte Fassungen, Zwischenprodukte des
+# Compilers (*.pdb, *.lib) und vor allem die Arbeitskopien granny_w*.dll -
+# das sind Kopien einer Datei des Spiels.
+/sh2_tools/perf/*
+!/sh2_tools/perf/sh2perf.c
+!/sh2_tools/perf/build.bat
+!/sh2_tools/perf/dll_vergleich.py
+!/sh2_tools/perf/sh2perf_v16.dll

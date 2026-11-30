@@ -1,0 +1,7 @@
+# Starter muessen Windows-Zeilenenden haben, auch im ZIP-Download.
+*.bat text eol=crlf
+*.py  text eol=lf
+*.c   text eol=lf
+*.md  text eol=lf
+*.txt text eol=lf
+*.dll binary
