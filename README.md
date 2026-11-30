@@ -146,7 +146,9 @@ Wie das Ganze funktioniert, welche Stellen des Spiels geändert werden und wie d
 | `sh2_tools\perf\dll_vergleich.py` | prüft, ob ein eigener Bau der beiliegenden Bibliothek entspricht |
 | `sh2_tools\TECHNIK.md` | technische Beschreibung |
 
-## Rechtliches
+## Lizenz und Rechtliches
+
+Der Quelltext und die Texte dieses Projekts stehen unter der **[MIT-Lizenz](LICENSE)**: Du darfst sie frei benutzen, verändern und weitergeben, solange der Lizenztext erhalten bleibt. Die Lizenz gilt nur für die Dateien dieses Projekts, nicht für das Spiel.
 
 Dies ist ein inoffizielles Fan-Projekt. Es steht in keiner Verbindung zu Firefly Studios oder Valve. *Stronghold 2* ist eine Marke der jeweiligen Rechteinhaber.
 
@@ -165,4 +167,4 @@ Unofficial improvements for **Stronghold 2 (Steam Edition 1.5.0.0)**. A small li
 - Optional gameplay changes: faster archer target search, siege-camp fire ballistae that attack on their own.
 - Optional on-disk patches: remove the multiplayer troop and hovel limits, borderless window.
 
-Copy the files into the game folder and run `Stronghold2_schnell.bat` (requires Python 3). In multiplayer, use `Stronghold2_schnell_nur_Leistung.bat` unless every player uses the same starter. Documentation and code comments are in German; see [`sh2_tools/TECHNIK.md`](sh2_tools/TECHNIK.md) for the technical details.
+Copy the files into the game folder and run `Stronghold2_schnell.bat` (requires Python 3). In multiplayer, use `Stronghold2_schnell_nur_Leistung.bat` unless every player uses the same starter. Documentation and code comments are in German; see [`sh2_tools/TECHNIK.md`](sh2_tools/TECHNIK.md) for the technical details. Licensed under the [MIT License](LICENSE); the project contains no game files.
